@@ -3,9 +3,9 @@ package main
 import (
 	"fmt"
 	"os"
-	"path/filepath"
 	"reflect"
 	"runtime"
+	"path/filepath"
 
 	"gopkg.in/yaml.v3"
 )
@@ -17,31 +17,22 @@ type Config struct {
 	Binddn     string
 	Password   string
 	Base       string
-	Update     int    `yaml:"update_interval"`
-	Host       bool   `yaml:"host_specific_entries"`
-	Restart    bool   `yaml:"restart_service_on_change"`
-	Override   string `yaml:"override_hostname"`
+	Update     int              `yaml:"update_interval"`
+	Host       bool             `yaml:"host_specific_entries"`
+	Restart    bool             `yaml:"restart_service_on_change"`
+	Override   string           `yaml:"override_hostname"`
 	HostDN     string
-	Local2LDAP bool             `yaml:"sync_local_changes"`
 	Kubernetes KubernetesConfig `yaml:"kubernetes"`
-	// Disables LDAP server certificate verification. Only use this for
-	// testing or servers with self-signed certificates: it allows
-	// man-in-the-middle attacks that expose the bind password.
 	TLSSkipVerify bool `yaml:"tls_skip_verify"`
 }
 
 type KubernetesConfig struct {
 	Enabled bool `yaml:"enabled"`
-	// Path to a kubeconfig file. Empty = use the pod's service account
-	// credentials (in-cluster config).
 	Kubeconfig string `yaml:"kubeconfig"`
-	// Empty = the pod's namespace (or the kubeconfig context's namespace)
 	Namespace string `yaml:"namespace"`
-	Prefix    string `yaml:"configmap_prefix"` // empty = "bureau"
+	Prefix    string `yaml:"configmap_prefix"`
 }
 
-// configLocations returns the places bureau.yaml is looked for, in order of
-// precedence.
 func configLocations() []string {
 	locations := []string{"bureau.yaml"}
 
@@ -79,7 +70,6 @@ func ConfigInit() (Config, error) {
 	var err error
 
 	if configPath != "" {
-		// explicit -config: never fall back to other locations
 		conf = configPath
 	} else {
 		for _, path := range configLocations() {
@@ -103,7 +93,7 @@ func ConfigInit() (Config, error) {
 		C = Config{
 			Debug:    true,
 			Daemon:   true,
-			Server:   "ldap://opendirectory.net",
+			Server:   "ldap://example.opendirectory.net",
 			Binddn:   "cn=example,ou=admins,dc=opendirectory,dc=net",
 			Password: "Passw0rd",
 			Base:     "ou=config,dc=example,dc=opendirectory,dc=net",
@@ -114,7 +104,6 @@ func ConfigInit() (Config, error) {
 		}
 	}
 
-	// an unset/invalid interval would make daemon mode hammer the LDAP server
 	if C.Update <= 0 {
 		C.Update = 600
 	}

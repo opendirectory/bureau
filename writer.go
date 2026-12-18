@@ -106,6 +106,11 @@ func pathKey(path string) string {
 // called once per path before the first write of a sync. Permissions are
 // applied by PublishFile.
 func WriteFile(path string, data string) error {
+  dir := filepath.Dir(path)
+  if err := os.MkdirAll(dir, 0755); err != nil {
+    return fmt.Errorf("creating directories: %w", err)
+  }
+
 	f, err := os.OpenFile(path+".tmp", os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0600)
 	if err != nil {
 		return fmt.Errorf("opening tmp file: %w", err)

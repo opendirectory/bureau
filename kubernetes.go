@@ -22,7 +22,7 @@ import (
 )
 
 const (
-	k8sAnnotationPrefix = "bureau.slapcat.github.com/"
+	k8sAnnotationPrefix = "bureau/"
 	k8sManagedByLabel   = "app.kubernetes.io/managed-by"
 	k8sManagedByValue   = "bureau"
 	k8sDefaultPrefix    = "bureau"

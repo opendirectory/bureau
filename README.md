@@ -1,9 +1,10 @@
-# :card_index: BUREAU: Centralized Configuration Agent
+# :card_index: Bureau: centralized configuration agent
 
 Bureau is a lightweight agent designed to synchronize configuration files from an LDAP server. It supports custom schemas for specific services and includes a default catchall schema.
 
 # Features
 
+- **Cross-Platform:** Runs on Linux, Windows, and Kubernetes!
 - **RFC-Compliant:** Works with standard LDAP servers (OpenLDAP, Active Directory, 389, etc.).
 - **Customizable:**  Uses globally valid OIDs and modifiable templates for application-specific configurations.
 - **Versatile:** Practical for both servers and desktop users.
