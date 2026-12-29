@@ -12,7 +12,10 @@ func main() {
 	// load bureau config
 	C, err := ConfigInit()
 	Logger(err, "Error reading config file", "FATAL")
-	
+
+	// init global timetable
+	Timetable = make(map[string]time.Time)  // DN:modtime
+
 	for {
 
 		// run daemon once

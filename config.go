@@ -9,6 +9,7 @@ import (
 
 type Config struct {
 	Debug       bool
+	Kubernetes	bool
 	Daemon      bool
 	Server      string
 	Binddn      string
@@ -60,6 +61,10 @@ func ConfigInit() (Config, error) {
 				Restart: true,
 				Override: "bureau",
 			}
+	}
+
+	if os.Getenv("KUBERNETES_SERVICE_HOST") != "" {
+		C.Kubernetes = true
 	}
 	
 	if C.Debug {

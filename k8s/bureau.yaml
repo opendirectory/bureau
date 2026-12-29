@@ -1,0 +1,65 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: bureau
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: bureau
+  namespace: bureau
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: bureau-secrets-creator
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["create", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: bureau-secrets-creator-binding
+subjects:
+  - kind: ServiceAccount
+    name: bureau
+    namespace: bureau
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: bureau-secrets-creator
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bureau
+  namespace: bureau
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bureau
+  template:
+    metadata:
+      labels:
+        app: bureau
+    spec:
+      serviceAccountName: bureau
+      containers:
+        - name: bureau
+          image: bureau:local
+          imagePullPolicy: IfNotPresent
+          volumeMounts:
+            - name: config
+              mountPath: /etc/bureau/bureau.yaml
+              subPath: bureau.yaml
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: bureau
+            items:
+              - key: bureau.yaml
+                path: bureau.yaml

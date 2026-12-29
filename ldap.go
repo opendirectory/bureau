@@ -32,7 +32,7 @@ func LDAPSearch(l *ldap.Conn, base string, attr []string) (*ldap.SearchResult, e
 		0,
 		0,
 		false,
-		"(objectClass=configFile)",
+		"(|(objectClass=configFile)(objectClass=k8sSecretGeneric))",
 		attr,
 		nil,
 	)
