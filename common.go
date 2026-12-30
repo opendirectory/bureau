@@ -44,6 +44,10 @@ func Logger(err error, msg any, level string) {
 		if err != nil {
 			log.Printf("[%s] %s: %v", level, msg, err)
 		}
+	case "INFO":
+		if err != nil {
+			log.Printf("[%s] %s: %v", level, msg, err)
+		}
 	case "DEBUG":
 		if !C.Debug {
 			return

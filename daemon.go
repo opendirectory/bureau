@@ -3,13 +3,16 @@ package main
 import (
 	"regexp"
 	"strings"
+
+	corev1 "k8s.io/api/core/v1"
 )
 
 func Summon() {
 
 	// init local maps
-	Files = make(map[string]File)						// DN:file
-	Secrets = make(map[string]K8sSecret)		// DN:secret
+	Files = make(map[string]File)									// DN:File
+	Secrets = make(map[string]K8sSecret)					// DN:K8sSecret
+	Manifests = make(map[string]*corev1.Secret)
 
 	// define regex
 	hasKeepalivedOC := regexp.MustCompile("keepalived")
@@ -32,15 +35,6 @@ func Summon() {
 			Logger(err, "Failed converting LDAP time to RFC3339", "WARN")
 			continue
 		}   
-
-		/* MAYBE MOVE TO WRITER
-		// check for file and get mtime
-		exists, fileOnDiskMtime := FileExist(f.Path)
-		if ! exists {
-			Files[f.DN] = f
-			continue
-		}
-		*/
 
 		// compare LDAP and stored mtime
 		if ldapMtime.After(Timetable[entry.DN]) {
@@ -80,9 +74,11 @@ func Summon() {
 			err = result.Entries[0].Unmarshal(&secret)
 			Logger(err, "Unmarshal error", "FATAL")
 	
-			err = CreateSecret(secret)
-			Logger(err, "Failed to create "+secret.DN, "FATAL")
+			err = BuildSecret(secret)
+			Logger(err, "Failed to build "+secret.DN, "WARN")
 		}
+
+		CreateSecrets()
 	} else {
 		// Grab file data from LDAP for files needing update
 		for _, file := range Files {
