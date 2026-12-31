@@ -49,7 +49,7 @@ spec:
       serviceAccountName: bureau
       containers:
         - name: bureau
-          image: bureau:local
+          image: ghcr.io/opendirectory/bureau:latest
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: config
@@ -58,8 +58,8 @@ spec:
               readOnly: true
       volumes:
         - name: config
-          configMap:
-            name: bureau
+          secret:
+            secretName: bureau
             items:
               - key: bureau.yaml
                 path: bureau.yaml
