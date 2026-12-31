@@ -42,7 +42,7 @@ objectClass: top
 EOF
 ```
 
-Check the [Reference](reference.md#k8sSecretGeneric%20Attributes) page for an explanation of how the LDAP attributes are generated in the secret.
+Check the [Reference](reference.md#k8sSecretGeneric-Attributes) page for an explanation of how the LDAP attributes are generated in the secret.
 
 6. You should now see a Kubernetes secret in the cluster with the test data:
 
